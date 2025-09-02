@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./css/style.css">
+  <title>cars Image Slider</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: rgb(51, 46, 46);
+      margin: 0;
+      padding: 20px;
+    }
+    .slider-box {
+      max-width: 600px;
+      margin: auto;
+      background: rgb(133, 128, 128);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(2, 2, 2, 0.2);
+    }
+    img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .caption {
+      margin-top: 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .controls {
+      margin-top: 15px;
+    }
+    .controls button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: rgb(116, 89, 95);
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .controls button:hover {
+      background: #f0e5e6;
+      color: #000;
+    }
+    #alert {
+      color: rgb(63, 32, 32);
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="slider-box">
+    <h2> Smart Image Slider</h2>
+    <P>Just flexing my new ride. It's not about the destination. 
+     It's about the car. Wherever I go, I'll do it with all my heart. Car ...
+     </P>
+    <img id="photo" alt="Image Slider">
+    <p id="photo-caption" class="caption"></p>
+
+    <div class="controls">
+      <button id="prev">⬅ Prev</button>
+      <button id="next">Next ➡</button>
+    </div>
+
+    <p id="alert"></p>
+  </div>
+
+  <script>
+ 
+    const slidesData = [
+      { img: "https://hips.hearstapps.com/hmg-prod/images/2024-bmw-i7-m70-136-650b22851401e.jpg?crop=0.625xw:0.469xh;0.327xw,0.435xh&resize=1200:*", caption: "BMW i7 M70" },
+      { img: "https://imgd.aeplcdn.com/1920x1080/n/cw/ec/124141/a8-l-exterior-right-front-three-quarter-3.jpeg?isig=0&q=80&q=80", caption: "Audicar" },
+      { img: "https://imgd.aeplcdn.com/1920x1080/n/cw/ec/162929/e-class-exterior-right-front-three-quarter-34.jpeg?isig=0&q=80&q=80", caption: "Mercedes" },
+      { img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSri296S0ZblDxUrbUlyDbmZ1pN1-EMsMd92w&s", caption: "Lamborghini" }
+    ];
+
+    let index = 0;
+
+    const photo = document.getElementById("photo");
+    const caption = document.getElementById("photo-caption");
+    const alertMsg = document.getElementById("alert");
+
+    
+    const displaySlide = (i) => {
+      photo.src = slidesData[i].img;
+      caption.textContent = slidesData[i].caption;
+      alertMsg.textContent = "";
+    };
+
+    
+    document.getElementById("next").addEventListener("click", () => {
+      if (index < slidesData.length - 1) {
+        index++;
+        displaySlide(index);
+      } else {
+        alertMsg.textContent = "This is the last slide";
+      }
+    });
+
+    document.getElementById("prev").addEventListener("click", () => {
+      if (index > 0) {
+        index--;
+        displaySlide(index);
+      } else {
+        alertMsg.textContent = "This is the first slide";
+      }
+    });
+
+   
+    displaySlide(index);
+  </script>
+
+</body>
+</html>
